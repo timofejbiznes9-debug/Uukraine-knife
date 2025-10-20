@@ -1,0 +1,161 @@
+:root {
+  --red: #ff3b3b;
+  --dark: #b30000;
+  --accent: #ffdf3b;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+
+body {
+  background: linear-gradient(90deg, #ff6464 0%, #ffd6d6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 420px;
+  max-width: 95vw;
+  height: 760px;
+  position: relative;
+  border-left: 6px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 28px 20px;
+}
+
+.product-wrap {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  transform: rotate(-12deg);
+  width: 320px;
+  height: auto;
+}
+
+
+
+
+
+.product {
+  width: 500px;       /* увеличь число если нужно ещё больше */
+  height: auto;
+  display: block;
+  margin: 10px auto;
+  transform: scale(1.2); /* дополнительно увеличивает визуально */
+}
+
+
+
+
+.promo-oval {
+  position: absolute;
+  left: 40px;
+  top: 22px;
+  background: white;
+  padding: 8px 26px;
+  border-radius: 60px;
+  font-weight: 700;
+  color: #e51b1b;
+  transform: rotate(-10deg);
+  font-size: 24px;
+}
+
+.price-tag {
+  position: absolute;
+  right: 92px;
+  top: 132px;
+  background: var(--accent);
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.price-inner {
+  font-weight: 800;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--red), var(--dark));
+}
+
+form {
+  position: absolute;
+  left: 48px;
+  bottom: 120px;
+  right: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  height: 44px;
+  border-radius: 24px;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  padding: 10px 18px;
+  font-size: 15px;
+  background: white;
+  outline: none;
+}
+
+.input:focus {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.btn {
+  width: 220px;
+  margin: 8px auto 0;
+  padding: 10px 18px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--red), var(--dark));
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(179, 0, 0, 0.18);
+}
+
+.note {
+  position: absolute;
+  left: 48px;
+  bottom: 48px;
+  font-size: 13px;
+  color: #4b4b4b;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .18s;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: white;
+  padding: 20px 26px;
+  border-radius: 12px;
+  min-width: 280px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .container { height: 820px; }
+  .product-wrap { width: 260px; left: 6px; top: 0; }
+  form { left: 26px; right: 26px; }
+}

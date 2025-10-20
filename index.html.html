@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Акция — купить нож</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="product-wrap">
+      <div class="promo-oval">Акція!!!!</div>
+      <!-- если картинка в той же папке и называется exactly "Group 1.png" -->
+      <img class="product" src="Group 1.png.png" alt="knife">
+    
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <form class="order-form" id="orderForm">
+  <input type="text" name="name" placeholder="Ваше ім’я" required>
+  <input type="tel" name="phone" placeholder="+380..." pattern="\+380\d{9}" required>
+  <button type="submit">Купити</button>
+</form>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const name = e.target.name.value;
+  const phone = e.target.phone.value;
+
+  const data = { name, phone };
+
+  // 🔗 вставь сюда свой URL вебхука из Uspacy:
+  const webhookUrl = "https://api.uspacy.ua/webhook/ТВОЙ_URL";
+
+  await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  alert("✅ Заявка відправлена!");
+  e.target.reset();
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="note">* Ми зателефонуємо для підтвердження замовлення</div>
+  </div>
+
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog">
+      <h3>Дякуємо! Замовлення прийнято</h3>
+      <p id="orderSummary"></p>
+      <button class="btn" id="closeBtn">Закрити</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('orderForm');
+    const overlay = document.getElementById('overlay');
+    const summary = document.getElementById('orderSummary');
+    const closeBtn = document.getElementById('closeBtn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        city: form.city.value.trim(),
+        product: 'Ніж камуфляжний',
+        price: '130 ₴'
+      };
+
+      // правильный regex в JS: плюс экранируется внутри литерала регулярки
+      if(!/^\+380\d{9}$/.test(data.phone)){
+        alert('Введіть номер у форматі +380XXXXXXXXX');
+        return;
+      }
+
+      summary.innerText = `${data.name || '-'} — ${data.phone}\nМісто: ${data.city || '-'}\nТовар: ${data.product} (${data.price})`;
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden','false');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+      form.reset();
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeBtn.click();
+    });
+  </script>
+</body>
+</html>
